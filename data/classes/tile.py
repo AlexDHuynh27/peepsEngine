@@ -1,12 +1,12 @@
 import pygame
 import math
 import random
+from data.classes.classifications import *
 
 class Tile:
-    def __init__(self, x, y, absX, absY, radius, startingPieces):
-        self.CORNER = False
-        self.x = x
-        self.y = y
+    def __init__(self, row, col, absX, absY, radius, startingPieces):
+        self.row = row
+        self.col = col
         self.absX = absX
         self.absY = absY
         self.radius = radius
@@ -15,22 +15,21 @@ class Tile:
         self.pieceRadius = 20
 
         self.home = None
-        self.playerOn = False
-        self.piecesMoved = True
+        self.player_on = False
+        self.pieces_moved = True
+        self.cornerType = CornerType((row, col))
 
     def __str__(self):
         return "Tile"
 
 
     def draw(self, display):
-        if self.piecesMoved:
+        if self.pieces_moved:
             pygame.draw.circle(display, (255, 255, 255), (self.absX, self.absY), self.radius, width=0)
-            upperBound = self.radius
-            lowerBound = -self.radius
             pieceCoords = self.generate_circles(len(self.pieces), self.pieceRadius, self.radius, self.absX, self.absY)
             for i in range(len(pieceCoords)):
                 pygame.draw.circle(display, self.pieces[i].color, pieceCoords[i], self.pieceRadius, width=0)
-            self.piecesMoved = False
+            self.pieces_moved = False
 
     def generate_circles(self, n, r, R, cx=0.0, cy=0.0, max_attempts=100000, restarts=20, rng=None):
         rng = rng or random.Random()

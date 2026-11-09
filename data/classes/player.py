@@ -1,8 +1,12 @@
 class Player:
-    def __init__(self):
+    def __init__(self, homePos):
+        self.home = homePos
+        self.pawn = (0, 0)
         return
 
-    def collect(tile):
+    def collect(self, tile):
+        return
 
-    def place(tile):
-        
+    def place(self, tile):
+        if tile.home != self:
+            return

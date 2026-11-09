@@ -40,8 +40,8 @@ class Board:
         for i in range(4):
             for j in range(4):
                 self.tileBoard[i].append(Tile(
-                    i, 
                     j, 
+                    i, 
                     length/5 * (4-i), 
                     length/5 * (4-j), 
                     self.tile_radius,
