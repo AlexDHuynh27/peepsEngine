@@ -37,15 +37,15 @@ class Board:
         ]
         self.grid = self.generateTiles()
         self.tileBoard = [[],[],[],[]]
-        for i in range(4):
-            for j in range(4):
-                self.tileBoard[i].append(Tile(
-                    j, 
-                    i, 
-                    length/5 * (4-i), 
-                    length/5 * (4-j), 
+        for row in range(4):
+            for col in range(4):
+                self.tileBoard[row].append(Tile(
+                    col, 
+                    row, 
+                    length/5 * (4-row), 
+                    length/5 * (4-col), 
                     self.tile_radius,
-                    self.grid[i][j]
+                    self.grid[row][col]
                     )) 
 
         #gamelogic

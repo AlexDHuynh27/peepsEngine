@@ -12,12 +12,19 @@ class Tile:
         self.radius = radius
         self.pieces = startingPieces
         
+        
         self.pieceRadius = 20
+
+        self.meatstick_on = False
 
         self.home = None
         self.player_on = False
         self.pieces_moved = True
         self.cornerType = CornerType((row, col))
+        for piece in startingPieces:
+            piece.tile = self
+            piece.position = (row, col)
+            piece.recentCorner = self.cornerType
 
     def __str__(self):
         return "Tile"
@@ -84,5 +91,5 @@ class Tile:
         )
     
     def triggerMove(self, board):
-        for piece in pieces:
+        for piece in self.pieces:
             piece.move(board)

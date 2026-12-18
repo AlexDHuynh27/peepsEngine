@@ -1,3 +1,5 @@
+
+
 class Player:
     def __init__(self, homePos):
         self.home = homePos
@@ -7,6 +9,6 @@ class Player:
     def collect(self, tile):
         return
 
-    def place(self, tile):
+    def place(self, row, col, board):
         if tile.home != self:
             return
